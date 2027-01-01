@@ -1,21 +1,27 @@
 class Solution {
     public int maxSubArray(int[] nums) {
 
-        int sum=nums[0];
+        int sum=0;
 
-        int bestend=nums[0];
+        int max=Integer.MIN_VALUE;
 
-        for(int i=1;i<nums.length;i++)
+        for(int i=0;i<nums.length;i++)
         {
-            int v1=nums[i];
+            sum+=nums[i];
 
-            int v2= bestend+nums[i];
+            if(sum>max)
+            {
+                max=sum;
+            }
 
-            bestend=Math.max(v1,v2);
-
-            sum=Math.max(bestend,sum);
+            if(sum<0)
+            {
+                sum=0;
+            }
+        
         }
-        return sum;
+
+        return max;
         
     }
 }
