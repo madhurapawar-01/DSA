@@ -1,43 +1,30 @@
 class Solution {
+    public void swap(int[] nums, int a, int b) {
+        int temp = nums[a];
+        nums[a] = nums[b];
+        nums[b] = temp;
+    }
+
     public void sortColors(int[] nums) {
-        //Madhura Pawar
+        int n = nums.length;
 
-        //int[] red = new int[nums.length];
-        //int[] white = new int[nums.length];
-        //int[] blue = new int[nums.length];
+        int low = 0;
+        int mid = 0;
+        int high = n - 1;
 
-        int rc = 0;
-        int wc = 0;
-        int bc = 0;
-
-        for (int i = 0; i < nums.length; i++) {
-            if (nums[i] == 0) {
-                //red[rc] = nums[i];
-                rc++;
-            } else if (nums[i] == 1) {
-                //white[wc] = nums[i];
-                wc++;
-            } else {
-                //blue[bc] = nums[i];
-                bc++;
+        while (mid <= high) {
+            if (nums[mid] == 0) {
+                swap(nums, low, mid);
+                low++;
+                mid++;
             }
-        }
-
-        int idx = 0;
-
-        for (int i = 0; i < rc; i++) {
-            nums[idx] = 0;
-            idx++;
-        }
-
-        for (int i = 0; i < wc; i++) {
-            nums[idx] = 1;
-            idx++;
-        }
-
-        for (int i = 0; i < bc; i++) {
-            nums[idx] = 2;
-            idx++;
+            else if (nums[mid] == 1) {
+                mid++;
+            }
+            else {
+                swap(nums, mid, high);
+                high--;
+            }
         }
     }
 }
